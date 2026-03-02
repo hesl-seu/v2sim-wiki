@@ -1,5 +1,7 @@
 # View the results
-After the simulation is done, the results will be stored in the case folder, with a subfolder named `results`. Run `v2sim-gui` or `v2simux-gui` to show the start-up window and select the case you have just simulated. Then click `View Results` and a new window will pop up to show the results. It will be something like this:
+After the simulation is done, the results will be stored in the case folder, with a subfolder named `results`. If an early result already exsits, the new result will have a number suffix, such as `results_1`. A greater number suffix means a newer result.
+
+Run `v2sim-gui` to show the start-up window and select the case you have just simulated. Then click `View Results` and a new window will pop up to show the results. Or you can directly run `v2sim-viewer -d <case name>`. It will be something like this:
 
 ![alt text](../imgs/6.png)
 

@@ -1,4 +1,4 @@
-# Sstation generation program
+# Station generation program
 Command:
 
 ```

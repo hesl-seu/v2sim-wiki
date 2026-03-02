@@ -23,10 +23,10 @@ There are 3 options for **Generation Mode**:
 
 + **Given**: Generate CSs according to the given CS positions. Assign CS in the text box, separated by comma `,`. No spaces are allowed.
 
-+ **Random N**: Randomly pick $N$ CSs to generate. Input $N$ in the text box.
++ **Random N**: Randomly pick N CSs to generate. Input N in the text box.
 
 There are 2 options for **Users' Buying/Selling Price**:
-+ **5 segments random**: For each day, 5 segments of price are randomly generated. The price floats around a given base price. Read source code `v2sim\trafficgen\__init__.py: TrafficGenerator._CS.write` for details.
++ **5 segments random**: For each day, 5 segments of price are randomly generated. The price floats around a given base price. Read source code `v2sim\gen\core.py: gen_5seg_price` for details.
 
 + **Fixed**: The price is fixed to a given value during the whole simulation. Input the price in the text box.
 
@@ -38,15 +38,15 @@ There are 4 options for **Bus Selection Mode**:
 
 + **Given**: Assign CS to a bus randomly selected from the given buses.
 
-+ **Random N**: Randomly select $N$ buses from all available buses, and assign CS to a bus randomly selected from the $N$ buses.
++ **Random N**: Randomly select N buses from all available buses, and assign CS to a bus randomly selected from the N buses.
 
 After selecting your preference, you can click `Generate` to create CSs. Do not click `Generate` repeatedly if the generation process is not finished yet. The progress is shown in the command prompt.
 
-If you are familiar with command prompt, you can use `v2sim-gen-cs` or `v2simux-gen-cs` to generate CSs, whose introduction is stored [here](v2sim/tools/gen_cs).
+If you are familiar with command prompt, you can use `v2sim-gen-cs` to generate stations (both gas and charging stations), whose introduction is stored [here](tools/gen_cs).
 
 ### Edit an EVCS
 On the top of this page, all the EVCSs in the case are listed. It may be blank if EVCSs are not generated. Double clicking on the items to edit them. 
 
-**Note that not all the properties is editable.** For example, editing `Edge`/`Node` column directly in the GUI is not allowed, since it may corrupt the case. Directly open the file in an editor (such as Notepad or VSCode, etc) to edit it. The CS definition file (*.scs.xml for SCS, *.fcs.xml for FCS) follows the XML format. Please visit [CS Format](../cs) to get the details.
+**Note that not all the properties is editable.** For example, editing `Edge`/`Node` column directly in the GUI is not allowed, since it may corrupt the case. Directly open the file in an editor (such as Notepad or VSCode, etc) to edit it. The CS definition file (*.scs.xml for SCS, *.fcs.xml for FCS) follows the XML format. Please visit [CS Format](format/cs) to get the details.
 
-Below the items are a **counter** (`Count: 10` in the image) on the left and a **search box** (with a button `Find`) on the right. Input the edge of CS in the search box and click `Find` to quickly locate the CS.
+Below the items are a **counter** (`Count: 10` in the image) on the left and a **search box** (with a button `Find`) on the right. Input the edge of station in the search box and click `Find` to quickly locate the station.
