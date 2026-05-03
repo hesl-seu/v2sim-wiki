@@ -20,9 +20,10 @@
     + [v2sim-gen-trip](tools/gen_trip)
     + [v2sim-gen-cs](tools/gen_cs)
 + **File Format**
-    + [EVCS Format](format/cs)
+    + [Station Format](format/cs)
     + [Vehicle Format](format/veh)
     + [PDN Format](format/pdn)
+    + [Node Type Format](format/node_type)
 + **Developers' Guide**
     + [Code Structure](dev/codestr)
     + [Extensions](dev/exts)

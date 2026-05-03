@@ -13,12 +13,12 @@ A vehicle description file is a xml file starting with a root element named `roo
 + `eta_c`: charging efficiency
 + `eta_d`: discharging efficiency
 + `rmod`: modification method of charing power
-+ (V2Sim only)`cahce_route`: whether to cache the route during simulation
++ (SUMO only)`cahce_route`: whether to cache the route during simulation
 
 There will be multiple `trip` child elements in a `vehicle` element, whose attributes are shown below:
 <!-- tabs:start --->
 
-# **V2Sim**
+# **SUMO**
 + `id`: name of the trip
 + `depart`: time to depart, in second
 + `fromTaz`: source TAZ
@@ -26,7 +26,7 @@ There will be multiple `trip` child elements in a `vehicle` element, whose attri
 + `route_edges`: all the edges in the route from source edge to destination edge in head-tail-connected order. If only 2 edges are included, it will be regared as the source edge and the destination edge, route will be automatically found during simulation.
 + `fixed_route`: whether to fix the route if only 2 edges are included in `route_edges`. Since transportation network is dynamic, the optimal route may be different at different time. If `fixed_route` is true, it will be fixed as the route that found for first time for the edge pair. (**NOTE**: `fixed_route` is bugful and may not work as expected!)
 
-# **V2Sim-UX**
+# **UXsim**
 + `id`: name of the trip
 + `depart`: time to depart, in second
 + `fromNode`: source node
@@ -39,7 +39,7 @@ Extra properties is allowed for your own purpose, but they will not be utilized 
 A legal example is shown below:
 <!-- tabs:start -->
 
-# **V2Sim**
+# **SUMO**
 ```xml
 <root>
 <vehicle id="v0" soc="0.8000" bcap="76.8000" c="0.17066668" rf="100.0000" rs="7.0000" rv="20.0000" omega="7.102858"
@@ -56,7 +56,7 @@ A legal example is shown below:
 </root>
 ```
 
-# **V2Sim-UX**
+# **UXsim**
 ```xml
 <root>
 <vehicle id="v0" soc="0.8000" bcap="76.8000" c="0.17066667" rf="100.0000" rs="7.0000" rv="20.0000" omega="7.102858"

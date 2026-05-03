@@ -1,6 +1,6 @@
 # V2Sim
 
-> Current document version: For V2Sim 1.4.1
+> Current document version: For V2Sim 1.4.2
 
 V2Sim is an open-Source V2G simulation platform for coupled urban power and transportation network. It has following features:
 
