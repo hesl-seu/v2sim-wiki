@@ -23,6 +23,7 @@
     + [充电站格式](zh_hans/format/cs)
     + [电动汽车格式](zh_hans/format/veh)
     + [配电网格式](zh_hans/format/pdn)
+    + [节点类型格式](zh_hans/format/node_type)
 + **开发者指南**
     + [代码结构](zh_hans/dev/codestr)
     + [扩展功能](zh_hans/dev/exts)
