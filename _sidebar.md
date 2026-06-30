@@ -5,20 +5,18 @@
     + [Install](usage/1_inst)
     + **Create a case**
         + [Download and Edit Networks](usage/2_1_downnet)
-        + [Download CS positions](usage/2_2_downcs)
-        + [Generate and Edit EVCSs](usage/2_3_editcs)
+        + [Download Station Positions](usage/2_2_downcs)
+        + [Generate and Edit Stations](usage/2_3_editcs)
         + [Generate Vehicles](usage/2_4_genveh)
     + [Simulate](usage/3_sim)
     + [Analyze Results](usage/4_results)
-    + [Compare Transportation Simulators](cmp)
-+ **Command Line Tools**
-    + [v2sim](tools/sim_single)
-    + [v2sim-osm](tools/osm)
-    + [v2sim-para](tools/sim_para)
-    + [v2sim-plot](tools/cmd_plot)
-    + [v2sim-advplot](tools/cmd_advplot)
-    + [v2sim-gen-trip](tools/gen_trip)
-    + [v2sim-gen-cs](tools/gen_cs)
++ **Advaned Usage**
+    + [Advanced Options](advanced/main_options)
+    + [Parallelism](advanced/parallel)
++ **Theory**
+    + [Simulation Principle](theory/simulation)
+    + [Partition](theory/partition)
+    + [Compare Transportation Simulators](theory/cmp)
 + **File Format**
     + [Station Format](format/cs)
     + [Vehicle Format](format/veh)
@@ -28,3 +26,11 @@
     + [Code Structure](dev/codestr)
     + [Extensions](dev/exts)
     + [Plugins and Statistics](dev/plugins)
++ **Command Line Tools**
+    + [v2sim](tools/sim_single)
+    + [v2sim-osm](tools/osm)
+    + [v2sim-para](tools/sim_para)
+    + [v2sim-plot](tools/cmd_plot)
+    + [v2sim-advplot](tools/cmd_advplot)
+    + [v2sim-gen-trip](tools/gen_trip)
+    + [v2sim-gen-cs](tools/gen_cs)

@@ -30,3 +30,8 @@ Trips are also counted in `Trips` page. You can filter them by giving the condit
 If you have ticked "Save state ..." before simulation, the state will be saved in the result folder. You can go through the status of FCS, SCS, and EV in the page. 
 
 ![alt text](../imgs/12.png)
+
+## Result Comparer
+If you have two results plotted, you can use result comparer to view them at the same time. This reduce the inconvenience of switching in different folders.
+
+![alt text](../imgs/9.png)

@@ -1,34 +1,23 @@
 # Installation
 
 ## Prepare Python
-V2Sim is a **Python** program. You can visit `https://www.python.org/download` to get Python. Before you download Python, we would like to inform you of the difference of the transportation simulator used in V2Sim.
-
-+ **SUMO**: A simulator for microscopic simulation. It could identify the microscopic motion of a single vehicle, including its lane, speed, accerlation, etc. This version is suitable if your research concerns the implication of delicate motion of EVs on power grid.
-+ **UXsim**: A simulator for mesocopic simulation. It runs much faster compared to SUMO, but the details of vehicles are less precise. This version is suitable if your research need fast iterations and focus on the overall implication of the traffic flow.
-
-V2Sim treats the road network as a whole by **default**. Besides, V2Sim has a **parallel** mode by splitting road network into regions to boost simulation. This function requires free-threading Python. Here is a table depicting the version required for Python.
-
-|Feature|SUMO|UXsim|
-|---|---|---|
-|Default|>=3.9|>=3.9|
-|Parallel|Not supported|>=3.14t|
+V2Sim is a **Python** program. You can visit `https://www.python.org/download` to get Python. We recommend you to install Python 3.14 with free-threading binaries to enable all the features of V2Sim. For reduced experience, Python 3.9 is the minimum version required.
 
 ## Get V2Sim
 There two ways to install V2Sim: (1) From PyPI and (2) From source. You can select the way you preferred.
 
 <!-- tabs:start -->
 ### **From PyPI**
-
-Both V2Sim and V2Sim-UX have been uploaded to PyPI. You can directly install them by the following command:
+V2Sim has been uploaded to PyPI. You can directly install them by the following command.
 
 ```bash
 pip install v2sim
 ```
 
-If you want to use the power distribution network (PDN) simulation, please install `cvxpy` (an convex-optimizer) and `cbc` (a solver) in addition:
+If you want to use the power distribution network (PDN) simulation, please install `cvxpy` (a convex-optimizer) and `cylp` (a solver, named CBC) in addition. Note the newest version of CBC does not provide a Windows binary.
 
 ```bash
-pip install cvxpy cbc
+pip install cvxpy cylp<0.94.0
 ```
 
 ### **From source**
@@ -46,14 +35,13 @@ git clone -b main --single-branch https://github.com/fmy-xfk/v2sim.git
 ```bash
 cd ./v2sim
 python -m ensurepip
-pip install -r requirements.txt
 pip install -e .
 ```
 
-If you want to use the power distribution network (PDN) simulation, please install `cvxpy` and `ecos` in addition:
+If you want to use the power distribution network (PDN) simulation, please install `cvxpy` and `cylp` in addition:
 
 ```bash
-pip install cvxpy ecos
+pip install cvxpy cylp<0.94.0
 ```
 # **Free-threading Python**
 
@@ -73,7 +61,6 @@ source ./.venv/bin/activate
 Then, ensure your `pip` is installed, and then install the dependencies.
 ```bash
 python -m ensurepip
-pip install -r requirements.txt
 pip install -e .
 ```
 <!-- tabs:end -->

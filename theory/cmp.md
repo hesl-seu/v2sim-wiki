@@ -3,7 +3,7 @@
 2. **Simulation**: UXsim may split a case into multiple parts for **parallel simulation**, while SUMO is serial for a single case. Parallelism for SUMO can only be the simulation of multiple cases.
 3. **Results**: Results of SUMO and UXsim can be very different since their different nature in trips. Generally, the distance covered by EV in UXsim will be smaller than that in SUMO.
 
-![parallel](imgs/part.png)
+![parallel](../imgs/part.png)
 
 # Results comparison
 Here we compare the results of the 12-node case and 37-node case .
@@ -40,7 +40,7 @@ Results turn out that the distance coverd in SUMO is nearly twice the distance i
 
 ## Possible reasons
 
-![alt text](imgs/cmp.png)
+![alt text](../imgs/cmp.png)
 
 Let's assume that some EV is departing nearly the beginning of edge CB (or node C in UXsim) and bound for a charging station at edge CC' (or node C in UXsim). The route it will goes through will be very different.
 

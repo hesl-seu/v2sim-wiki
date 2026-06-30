@@ -1,9 +1,9 @@
-# Generate and Edit EVCSs
+# Generate and Edit Stations
 
-It is easy to generate and edit EVCSs in the GUI.
+It is easy to generate and edit stations in the GUI.
 
-## Generate EVCSs
-Switch to `Fast CS`(FCS) and `Slow CS`(SCS) respectively to generate differnt types of charging stations. We strongly recommend you to generate CS from the downloaded positions if you are using a real-world road network. Click the `Generate` button to generate CS. Both FCS and SCS have to be generated for simulation.
+## Generate station
+Switch to `Fast CS`(FCS), `Slow CS`(SCS), and `Gas Station`(GS) respectively to generate differnt types of charging stations. We strongly recommend you to generate CS from the downloaded positions if you are using a real-world road network. Click the `Generate` button to generate CS. Both FCS and SCS have to be generated for simulation.
 
 There is a big labelframe in the bottom half of this page, including some important parameters for CS generation. 
 
@@ -11,19 +11,19 @@ There is a big labelframe in the bottom half of this page, including some import
 
 In the first line, you will see **Number of slots** in each CS and **Random seed**. The former parameter indicates how many chargers in a single CS, and the latter parameter indicates the result of randomization, which is helpful in reproducible experiments.
 
-There are 3 options for **CS Source Edges**:
+There are 3 options for **Station Source Edges**:
 + **All edges**: Use all reachable edges as CSs. This is the default option but not recommend for real world cases, since it may create too much CSs.
 
-+ **Edges determined by downloaded CS positions**: Use the result of CS Downloader. Downloaded CS positions are attached to the nearest edges. **NOTE**: This option is only available when `CS CSV Descriptor` is not None in the sidebar and the road network is created from OSMWebWizard.
++ **Edges determined by downloaded station positions**: Use the result of CS Downloader. Downloaded station positions are attached to the nearest edges. **NOTE**: This option is only available when `CS CSV Descriptor` is not None in the sidebar and the road network is created from OSMWebWizard.
 
 + **Edges determined by buildings' contours**: Use the center of specific types of polygons stored in the road network. These calculated center points will be attached to nearest edges. **NOTE**: This option is only available when `Polygon Descriptor` is not None in the sidebar.
 
 There are 3 options for **Generation Mode**:
-+ **All available**: Generate all CSs. This is the default option. 
++ **All available**: Generate all stations. This is the default option. 
 
-+ **Given**: Generate CSs according to the given CS positions. Assign CS in the text box, separated by comma `,`. No spaces are allowed.
++ **Given**: Generate stations according to the given station positions. Assign stations in the text box, separated by comma `,`. No spaces are allowed.
 
-+ **Random N**: Randomly pick N CSs to generate. Input N in the text box.
++ **Random N**: Randomly pick N stations to generate. Input N in the text box.
 
 There are 2 options for **Users' Buying/Selling Price**:
 + **5 segments random**: For each day, 5 segments of price are randomly generated. The price floats around a given base price. Read source code `v2sim\gen\core.py: gen_5seg_price` for details.

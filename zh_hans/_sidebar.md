@@ -1,16 +1,31 @@
 <p style="text-align:center"><a href="/">English<a> | <a href="/#/zh_hans/">中文(简体)</a></p>
 
-+ **快速开始**
-    + [主页](zh_hans/)
++ **快速入门**
+    + [首页](zh_hans/)
     + [安装](zh_hans/usage/1_inst)
-    + **创建算例**
-        + [下载并编辑网络](zh_hans/usage/2_1_downnet)
-        + [下载充电站位置](zh_hans/usage/2_2_downcs)
-        + [生成并编辑充电站](zh_hans/usage/2_3_editcs)
+    + **创建案例**
+        + [下载和编辑网络](zh_hans/usage/2_1_downnet)
+        + [下载站点位置](zh_hans/usage/2_2_downcs)
+        + [生成和编辑站点](zh_hans/usage/2_3_editcs)
         + [生成车辆](zh_hans/usage/2_4_genveh)
     + [仿真](zh_hans/usage/3_sim)
     + [分析结果](zh_hans/usage/4_results)
-    + [比较不同交通仿真器](zh_hans/cmp)
++ **高级用法**
+    + [高级选项](zh_hans/advanced/main_options)
+    + [并行计算](zh_hans/advanced/parallel)
++ **理论**
+    + [仿真原理](zh_hans/theory/simulation)
+    + [分区](zh_hans/theory/partition)
+    + [比较交通仿真器](zh_hans/theory/cmp)
++ **文件格式**
+    + [站点格式](zh_hans/format/cs)
+    + [车辆格式](zh_hans/format/veh)
+    + [PDN格式](zh_hans/format/pdn)
+    + [节点类型格式](zh_hans/format/node_type)
++ **开发者指南**
+    + [代码结构](zh_hans/dev/codestr)
+    + [扩展](zh_hans/dev/exts)
+    + [插件与统计](zh_hans/dev/plugins)
 + **命令行工具**
     + [v2sim](zh_hans/tools/sim_single)
     + [v2sim-osm](zh_hans/tools/osm)
@@ -19,12 +34,3 @@
     + [v2sim-advplot](zh_hans/tools/cmd_advplot)
     + [v2sim-gen-trip](zh_hans/tools/gen_trip)
     + [v2sim-gen-cs](zh_hans/tools/gen_cs)
-+ **文件格式**
-    + [充电站格式](zh_hans/format/cs)
-    + [电动汽车格式](zh_hans/format/veh)
-    + [配电网格式](zh_hans/format/pdn)
-    + [节点类型格式](zh_hans/format/node_type)
-+ **开发者指南**
-    + [代码结构](zh_hans/dev/codestr)
-    + [扩展功能](zh_hans/dev/exts)
-    + [插件和统计项](zh_hans/dev/plugins)
