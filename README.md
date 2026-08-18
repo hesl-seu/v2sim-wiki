@@ -1,6 +1,7 @@
 # V2Sim
 
-> Current document version: For V2Sim 1.5.0. The simulation mechanism is updated in 1.5.0. It behaves very different from older versions.
+> Current document version: For V2Sim 1.6.0. The simulation mechanism is updated in 1.6.0. It behaves very different from older versions.
+> Power grid and V2G are no longer plugins. They are integrated into the main simulation.
 
 V2Sim is an open-Source V2G simulation platform for coupled urban power and transportation network. It has following features:
 
@@ -40,7 +41,7 @@ BIB format:
 |EV charging station|EVCS|a place for EVs to recharge their batteries|
 |fast charging station|FCS|an EVCS providing relatively high charging power and supporting queuing|
 |slow charging station|SCS|an EVCS providing relatively low charging power and not supporting queuing|
-|gas station|GS|a GS provide gasoline for GV|
+|gas station|GS|a station provide gasoline for GV|
 |state of charge|SoC|percentage of how much electricity in an EV battery|
 |online|-|A status for an EVCS, in which the EVCS serves EVs|
 |reachable|-|A status for a place that the UED to this place is shorter than the range of the EV at current SoC|

@@ -105,3 +105,23 @@ If this option is disabled, V2Sim may suppress some routing errors and continue 
 Run SUMO in mesoscopic mode.
 
 Mesoscopic simulation is less detailed than microscopic simulation, but it can be more suitable for larger networks or long simulations. Disable this option if detailed vehicle-level behavior is required.
+
+## Integrated PDN/Charging
+
+### Estimator and Calculator
+The PDN solving follows an "Optimal power flow + Power flow calculation" paradigm. The former is named "Estimator", while the latter is named "Calculator".
+
+### MLRP: Maximal Load Reduction Proportion
+The maximal load reduction proportion should be in 0 to 1.
+
+### Source bus
+When Calculator is OpenDSS, source buses must be assigned in this field. Different buses are split by commas.
+
+### Reducible buses
+Buses whose charging load can be reduced, working with MLRP. `%all%` stands for all buses.
+
+### Solver
+Solver used for optimal power flow. Fill in any cvxpy compatible solver name.
+
+### Max workers
+If max workers are greater than 1, parallel calculation will be enabled when there are multiple islands. However, this may cause CPU competition and lower speed if the solvers have already be parallel.

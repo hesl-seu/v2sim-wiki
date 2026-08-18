@@ -13,6 +13,13 @@ If you are using `v2sim-gui`, please make sure there are no red alert in the lef
 + **Time step**: The simulation step for V2Sim.
 + **Randomize seed**: Randomization seed for V2Sim. Theoretically, same seed will produce same results.
 
+### Integrated PDN/Charging
++ Charging mode: unordered / smartcharge / v2g
+    - **unordered**: EVs always charge at their maximal power until fully charged, may causing power grid to overload.
+    - **smartcharge**: PDN and EVs will negotiate the power of charging. If PDN is likely to overload, EV charging power will be lowered.
+    - **v2g**: EVs can discharge to PDN in **V2G online ranges**. During the ranges, the power needed by EVs are lowered immediately and EVs will not try to be fully charged. In other time, EV still tries to be charged at maximal power until fully charged.
++ PDN interval: The interval of solving PDN, in seconds.
+
 Other information will be introduced in [advanced techniques](/advanced/main_options).
 
 > **IMPORTANT NOTE**: The parameters in `Basic Information `will not be saved until `Start Simulation!` is clicked! The `Save` button in `Plugins` just save the plugin information.
