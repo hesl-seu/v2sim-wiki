@@ -19,6 +19,9 @@ v2sim-plot -d <input_directory> [options]
 
 ### Component-specific Plot Options
 
+**GS (Gas Station)**
+- `--gs-cnt`: Plot vehicle count
+
 **FCS (Fast Charging Station)**
 - `--fcs-wcnt`: Plot waiting count
 - `--fcs-load`: Plot load
