@@ -2,9 +2,9 @@
 
 你可以在V2Sim中添加插件和统计！
 
-一个插件可以被不同的案例使用。它可用于自定义V2Sim的行为，或为V2Sim添加新功能。
+一个插件可以被不同的案例使用。它可用于自定义V2Sim的行为，或为V2Sim添加新功能。可以使用启动 GUI：点击“工具”菜单，然后选择“插件...”，在弹出的窗口中可以添加或移除插件。
 
-将插件 Python 文件放置在 `~/.v2sim/plugins`（适用于 V2Sim）或 `~/.v2simux/plugins`（适用于 V2Sim-UX）。对于 Windows 用户，如果系统安装在 C 盘，`~` 通常等于 `C:\Users\<你的用户名>`。如果你希望随时修改插件，也可以在上述目录中创建一个 `.link` 文件，并在文件中写入实际插件 Python 文件的路径。文件名必须与插件名称相同。例如，如果你的插件名为 `demo`，则文件名必须为 `demo.py`。**请注意，你的插件名称不得与任何已安装的其他包同名，否则将无法正确导入。**
+自行操作的方式为：将插件 Python 文件放置在 `~/.v2sim/plugins`。对于 Windows 用户，如果系统安装在 C 盘，`~` 通常等于 `C:\Users\<你的用户名>`。如果你希望随时修改插件，也可以在上述目录中创建一个 `.link` 文件，并在文件中写入实际插件 Python 文件的路径。文件名必须与插件名称相同。例如，如果你的插件名为 `demo`，则文件名必须为 `demo.py`。**请注意，你的插件名称不得与任何已安装的其他包同名，否则将无法正确导入。**
 
 插件必须继承 `v2sim/plugins/base.py` 中定义的 `PluginBase` 类。方法 `Init` 和 `Work` 是必需的。前者用于初始化插件，后者用于运行插件。还必须包含属性 `Description`。以下是一个插件类的示例：
 
@@ -20,7 +20,6 @@ from feasytools import LangLib # 用于多语言
 from v2sim import TrafficInst
 from v2sim.plugins import *
 from v2sim.statistics import *
-# 如果你使用 V2Sim-UX，请将 v2sim 替换为 v2simux
 ```
 
 ## 创建插件
@@ -186,9 +185,3 @@ print(_L("DESCRIPTION"))
 print(_L("STA_DEMO"))
 ```
 <!-- tabs:end -->
-
-## 导入和移除插件
-
-将你的 Python 文件和语言文件复制到 `~/.v2sim/plugins/`（适用于 V2Sim）或 `~/.v2simux/plugins/`（适用于 V2Sim-UX）。或者，你也可以使用启动 GUI：点击“工具”菜单，然后选择“插件...”，在弹出的窗口中可以添加或移除插件。
-
-注意：在 Windows 中，`~` 通常是 `C:\Users\<用户名>`。
