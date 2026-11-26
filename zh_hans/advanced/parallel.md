@@ -32,7 +32,7 @@
     将一个大型路网分割成多个分区。
 
 同时使用两者：
-    同时运行多个已经分区的案例。这**不推荐**，会导致不可预测的结果。
+    同时运行多个已经分区的案例。可能导致 CPU 资源超额分配，应谨慎进行性能对照测试。
 ```
 
 ---
@@ -84,7 +84,7 @@ v2sim-para
 
 窗口显示一个表格。每一行代表一个仿真任务。
 
-![alt text](zh_hans/../imgs/10.png)
+![alt text](/../imgs/10.png)
 
 典型列包括：
 
@@ -274,7 +274,7 @@ v2sim-split -i cases/ux_city -o cases/ux_city_part4 -p 4
 
 当 V2Sim 加载分区的 UXsim 路网时，它可以创建多个 UXsim 世界。每个世界处理一个分区。
 
-为了加速，请使用支持真正并行执行的 Python 环境，例如 Python 3.13 free-threaded 构建。
+为了加速，请使用支持真正并行执行的 Python 环境，例如 Python 3.14 free-threaded 构建。
 
 #### 分割 SUMO 案例
 
@@ -595,7 +595,7 @@ v2sim-split -i cases/sumo_city -o cases/sumo_city_multiscale -p 4
 ```text
 1. 准备一个普通的 UXsim V2Sim 案例。
 2. 运行 v2sim-split 创建一个分区案例。
-3. 如果需要加速，使用 Python 3.13 free-threaded 构建。
+3. 如果需要加速，使用 Python 3.14 free-threaded 构建。
 4. 像普通案例一样运行分区案例。
 5. 比较运行时间和结果一致性。
 ```
@@ -711,3 +711,5 @@ true  = 中观
 对于 UXsim，当 Python 运行时支持真正并行执行时，分区可以提高速度。
 
 对于 SUMO，分区主要用于多尺度建模，而非加速。
+
+> 3.14 自由线程构建是本文推荐的环境，并非由此推断的硬性最低版本。实际运行需确认 GIL 未启用，且所有依赖支持当前解释器；可用 `python -c "import sys; print(getattr(sys, '_is_gil_enabled', lambda: True)())"` 检查（`False` 表示 GIL 未启用）。

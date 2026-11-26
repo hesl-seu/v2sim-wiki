@@ -11,7 +11,7 @@ V2Sim currently supports partitioned simulation for both SUMO and UXsim backends
 Partitioned UXsim simulation relies on Python’s free-threaded mode to achieve real parallel execution. Therefore, if you want to use partitioned UXsim simulation for acceleration, you should use a Python version that supports disabling the Global Interpreter Lock, such as:
 
 ```text
-Python 3.13 free-threaded build
+Python 3.14 free-threaded build
 ```
 
 In a normal CPython build with the GIL enabled, Python threads cannot run CPU-bound Python code truly in parallel. In that case, V2Sim will fall back to a single-world execution mode or lose most of the expected speedup.
@@ -228,3 +228,6 @@ In short:
 SUMO partitioning improves modeling flexibility.
 UXsim partitioning may improve simulation speed.
 ```
+
+
+> The Python 3.14 free-threaded build is the recommended environment, not an asserted hard minimum. Confirm that the GIL is disabled and dependencies support the interpreter: `python -c "import sys; print(getattr(sys, '_is_gil_enabled', lambda: True)())"` (`False` means the GIL is disabled).

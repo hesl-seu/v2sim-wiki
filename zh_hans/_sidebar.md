@@ -1,4 +1,4 @@
-<p style="text-align:center"><a href="/">English<a> | <a href="/#/zh_hans/">中文(简体)</a></p>
+<p style="text-align:center"><a href="/">English</a> | <a href="/#/zh_hans/">中文(简体)</a></p>
 
 + **快速入门**
     + [首页](zh_hans/)

@@ -52,13 +52,13 @@ The following parameters should be used alone and cannot be combined with other 
 ### Core Parameters
 - **`-d <configuration folder>`**: **Required**. Configuration folder containing network, vehicle, and charging station files.
 
-- **`-b <start time>`**: Start time in seconds. Read from SUMO configuration by default.
+- **`-b <start time>`**: Start time in seconds. Defaults to the case configuration.
 
-- **`-e <end time>`**: End time in seconds. Read from SUMO configuration by default.
+- **`-e <end time>`**: End time in seconds. Defaults to the case configuration.
 
-- **`-l <data recording step>`**: Data recording step in seconds. Default is 10 seconds.
+- **`-l <traffic simulation step>`**: Traffic simulation step in seconds. Default comes from case configuration (10 seconds if absent).
 
-- **`-o <output folder>`**: Output folder. The 'results' folder in the current directory is the default output folder.
+- **`-o <output folder>`**: Output folder. The `results` folder under the case directory is the default output folder.
 
 - **`--break-at <break at time>`**: When provided, simulation will end at `break-at` time instead of `end time`. This parameter is used for recovering from saved state for UXsim. By specifying different `break-at time` and `end_time`, you may pause a UXsim simulation in the middle. UXsim requires an accurate end time at the beginning. It can never simulate after the given end time. SUMO does not need this parameter since its simulation end time is not a hard limit.
 
@@ -74,7 +74,7 @@ The following parameters should be used alone and cannot be combined with other 
   - `bus`: Buses
   - `line`: Transmission lines
   
-  Multiple data types separated by commas. Default is "fcs,scs".
+  Multiple data types separated by commas. If omitted, the core selects fcs, scs, gs, bus, gen, line, pvw and ess (subject to model availability).
 
 ### Plugin Management
 - **`--no-plg <plugins to be disabled>`**: Disable specific plugins. Multiple plugins should be separated by commas. No plugins are disabled by default.
@@ -136,3 +136,7 @@ The following parameters should be used alone and cannot be combined with other 
 - Missing required files will be reported with specific file names
 - Simulation interruptions (Ctrl+C) can be configured to save state automatically
 - Plugin loading failures are reported but don't necessarily stop simulation
+
+## Logging cadence and configuration defaults (1.6 series)
+
+`-l` sets the traffic simulation step in seconds, not a universal recording interval. `--log` accepts `name:steps`, e.g. `--log fcs:6,scs:6,line:1` with a 10-second step records every 60, 60, and 10 seconds. If no interval is given, station statistics default to approximately 60 seconds, grid statistics to approximately 900 seconds, and others to every step. Logging cadence does not determine the PDN solve cadence. Start/end/step defaults come from case configuration; output defaults to `results` under the case directory.

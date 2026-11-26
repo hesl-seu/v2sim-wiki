@@ -32,7 +32,7 @@ Use v2sim-split:
     Split one large road network into several partitions.
 
 Use both:
-    Run several already-partitioned cases at the same time. This is NOT recommended and will cause unpredictable results.
+    Run several already-partitioned cases at the same time. This can oversubscribe CPU resources and should be benchmarked carefully.
 ```
 
 ---
@@ -278,7 +278,7 @@ After splitting, the output case contains a road network where each edge has a `
 
 When V2Sim loads the partitioned UXsim network, it can create multiple UXsim worlds. Each world handles one partition.
 
-For acceleration, use a Python environment that supports true parallel execution, such as a Python 3.13 free-threaded build.
+For acceleration, use a Python environment that supports true parallel execution, such as a Python 3.14 free-threaded build.
 
 #### Splitting a SUMO Case
 
@@ -599,7 +599,7 @@ A typical UXsim partition workflow is:
 ```text
 1. Prepare a normal UXsim V2Sim case.
 2. Run v2sim-split to create a partitioned case.
-3. Use a Python 3.13 free-threaded build if acceleration is needed.
+3. Use a Python 3.14 free-threaded build if acceleration is needed.
 4. Run the partitioned case like a normal case.
 5. Compare runtime and result consistency.
 ```
@@ -715,3 +715,6 @@ For SUMO, edit the partition JSON file to decide whether each partition uses mic
 For UXsim, partitioning can improve speed when the Python runtime supports true parallel execution.
 
 For SUMO, partitioning is mainly for multi-scale modeling, not acceleration.
+
+
+> The Python 3.14 free-threaded build is the recommended environment, not an asserted hard minimum. Confirm that the GIL is disabled and dependencies support the interpreter: `python -c "import sys; print(getattr(sys, '_is_gil_enabled', lambda: True)())"` (`False` means the GIL is disabled).

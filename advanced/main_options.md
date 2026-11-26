@@ -125,3 +125,23 @@ Solver used for optimal power flow. Fill in any cvxpy compatible solver name.
 
 ### Max workers
 If max workers are greater than 1, parallel calculation will be enabled when there are multiple islands. However, this may cause CPU competition and lower speed if the solvers have already be parallel.
+
+
+## Case configuration file
+
+Use `preferences.v2simcfg` (JSON). The public CLI reads this name; rename older `preference.v2simcfg` files or use a version with alias support. Do not retain two conflicting configurations.
+
+```json
+{
+  "start_time": 0,
+  "end_time": 86400,
+  "traffic_step": 10,
+  "charging_mode": "unordered",
+  "pdn_interval": 300,
+  "pdn_estimator": "DistFlow",
+  "pdn_calculator": "None",
+  "pdn_solver": "ECOS"
+}
+```
+
+`charging_mode` supports `unordered`, `smartcharge`, `v2g`, and `v2g_manual`. The last two require nonempty `v2g_online`, e.g. `[[28800,36000]]`, with each start less than its end.

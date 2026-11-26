@@ -11,7 +11,7 @@ V2Sim 目前支持 SUMO 和 UXsim 后端的分区仿真，但含义和性能影�
 分区 UXsim 仿真依赖于 Python 的自由线程模式来实现真正的并行执行。因此，如果你想使用分区 UXsim 仿真来加速，应使用支持禁用全局解释器锁的 Python 版本，例如：
 
 ```text
-Python 3.13 free-threaded build
+Python 3.14 free-threaded build
 ```
 
 在启用了 GIL 的标准 CPython 构建中，Python 线程无法真正并行运行 CPU 密集型 Python 代码。在这种情况下，V2Sim 将回退到单一世界执行模式，或失去大部分预期的加速效果。
@@ -228,3 +228,5 @@ UXsim 分区可用于加速。在合适的 Python 版本（尤其是自由线程
 SUMO 分区提高建模灵活性。
 UXsim 分区可能提高仿真速度。
 ```
+
+> 3.14 自由线程构建是本文推荐的环境，并非由此推断的硬性最低版本。实际运行需确认 GIL 未启用，且所有依赖支持当前解释器；可用 `python -c "import sys; print(getattr(sys, '_is_gil_enabled', lambda: True)())"` 检查（`False` 表示 GIL 未启用）。

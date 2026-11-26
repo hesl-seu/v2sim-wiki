@@ -2,7 +2,7 @@
 
 This page introduces the main code structure of V2Sim. It is intended for users and developers who want to understand where different functions are implemented and how the main modules work together.
 
-V2Sim is organized as a Python package. Its core responsibility is to coordinate traffic simulation, vehicle energy behavior, charging stations, gas stations, power-grid-related plugins, logging, and result analysis.
+V2Sim is organized as a Python package. Its core responsibility is to coordinate traffic simulation, vehicle energy behavior, charging stations, gas stations, integrated power-grid simulation and auxiliary plugins, logging, and result analysis.
 
 ---
 
@@ -38,7 +38,7 @@ Each part has a relatively clear responsibility:
 | `gen/`       | Generates vehicles, trips, charging stations, and gas stations. |
 | `hub/`       | Manages charging stations and gas stations.                     |
 | `veh/`       | Defines vehicle models and vehicle behavior.                    |
-| `plugins/`   | Provides plugin interfaces, including power-grid coupling.      |
+| `plugins/`   | Provides auxiliary plugin interfaces; PDN/V2G are integrated in `sim/pdncore.py`.      |
 | `stats/`     | Records and writes simulation statistics.                       |
 | `gui/`       | Contains graphical user interface components.                   |
 | `plot/`      | Provides result plotting and post-processing tools.             |

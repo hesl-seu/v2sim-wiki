@@ -3,8 +3,8 @@ A vehicle description file is a xml file starting with a root element named `roo
 + `id`: name of the vehicle
 + `soc`: state of charge, i.e. percentage of electricity in the battery here
 + `c`: energy consumed per meter, Wh/m
-+ `rf`: nominal fast charging power, kWh (will be modified by `rmod` to get the real charing power when simulation)
-+ `rs`: nominal slow charging power, kWh (will be modified by `rmod` to get the real charing power when simulation)
++ `rf`: nominal fast charging power, kW (will be modified by `rmod` to get the real charing power when simulation)
++ `rs`: nominal slow charging power, kW (will be modified by `rmod` to get the real charing power when simulation)
 + `omega`: A coefficient to describe the value of unit time of the EV user.
 + `kr`: It symbols the route length estimation offset of the EV user. The *user-estimated length* equals to `kr` × *real driving distance*.
 + `ks`: SoC threshold for slow charging.
@@ -13,7 +13,7 @@ A vehicle description file is a xml file starting with a root element named `roo
 + `eta_c`: charging efficiency
 + `eta_d`: discharging efficiency
 + `rmod`: modification method of charing power
-+ (SUMO only)`cahce_route`: whether to cache the route during simulation
++ (SUMO only)`cache_route`: whether to cache the route during simulation
 
 There will be multiple `trip` child elements in a `vehicle` element, whose attributes are shown below:
 <!-- tabs:start --->
@@ -32,7 +32,7 @@ There will be multiple `trip` child elements in a `vehicle` element, whose attri
 + `fromNode`: source node
 + `toNode`: destination node
 
-Extra properties is allowed for your own purpose, but they will not be utilized by V2Sim-UX.
+Extra properties is allowed for your own purpose, but they will not be utilized by V2Sim.
 
 <!-- tabs:end -->
 

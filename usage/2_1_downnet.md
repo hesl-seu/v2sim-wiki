@@ -56,7 +56,7 @@ In early version, road networks are only downloaded for SUMO. However, if we wan
 Editing road network is not available in V2Sim GUI. Please use SUMO NetEdit by command `netedit`. In NetEdit, open the `.net.xml` or `.net.xml.gz` file to edit the road network.
 
 # **UXsim case**
-You can directly drag the road network elements to edit them in V2Sim-UX GUI. The operation is the same as the operations introduced in the next section: Edit PDN.
+You can directly drag the road network elements to edit them in V2Sim GUI. The operation is the same as the operations introduced in the next section: Edit PDN.
 <!-- tabs:end -->
 
 

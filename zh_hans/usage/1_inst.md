@@ -17,17 +17,17 @@ pip install v2sim
 如果你想使用配电网（PDN）仿真，请额外安装 `cvxpy`（凸优化器）和 `cylp`（名为 CBC 的求解器）。注意，最新版本的 CBC 未提供 Windows 二进制文件。
 
 ```bash
-pip install cvxpy cylp<0.94.0
+python -m pip install cvxpy ecos "cylp<0.94.0"
 ```
 
 ### **方式二：从源码安装**
 1. **下载代码**。你可以直接点击 GitHub 页面上的 `下载` 按钮下载代码，也可以设置 `git`，然后通过以下任一命令克隆仓库。关于使用 `git` 的官方教程在[这里](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)。
 
 ```bash
-git clone -b main --single-branch https://github.com/fmy-xfk/v2sim.git
+git clone -b main --single-branch https://github.com/hesl-seu/v2sim.git
 ```
 
-2. **配置必要的包**。确保你已经随 Python 安装了 `pip`。然后通过以下命令安装依赖以及 V2Sim/V2Sim-UX：
+2. **配置必要的包**。确保你已经随 Python 安装了 `pip`。然后通过以下命令安装依赖以及 V2Sim：
 
 <!-- tabs:start -->
 # **常规 Python**
@@ -41,7 +41,7 @@ pip install -e .
 如果你想使用配电网（PDN）仿真，请额外安装 `cvxpy` 和 `cylp`：
 
 ```bash
-pip install cvxpy cylp<0.94.0
+python -m pip install cvxpy ecos "cylp<0.94.0"
 ```
 # **自由线程 Python**
 
@@ -85,3 +85,5 @@ v2sim-gui
 ```
 v2sim -d <案例文件夹>
 ```
+
+> 求解器须与所选估计器兼容。DistFlow 使用锥规划求解器（如 ECOS）；CBC（CyLP）用于适合的线性/混合整数模型，不是 DistFlow 的通用替代。自由线程环境也需安装兼容的求解器。可用 `python -c "import cvxpy as cp; print(cp.installed_solvers())"` 检查。

@@ -17,17 +17,17 @@ pip install v2sim
 If you want to use the power distribution network (PDN) simulation, please install `cvxpy` (a convex-optimizer) and `cylp` (a solver, named CBC) in addition. Note the newest version of CBC does not provide a Windows binary.
 
 ```bash
-pip install cvxpy cylp<0.94.0
+python -m pip install cvxpy ecos "cylp<0.94.0"
 ```
 
 ### **From source**
 1. **Download code**. You can directly download code by clicking the `download` button on GitHub page, or you can setup `git` and clone the repository by one of the following command. The official tutorial about using `git` is [here](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
 
 ```bash
-git clone -b main --single-branch https://github.com/fmy-xfk/v2sim.git
+git clone -b main --single-branch https://github.com/hesl-seu/v2sim.git
 ```
 
-2. **Setup necessary packages**. Ensure you have installed `pip` together with Python. Then install dependencies and V2Sim/V2Sim-UX by the following commands:
+2. **Setup necessary packages**. Ensure you have installed `pip` together with Python. Then install dependencies and V2Sim by the following commands:
 
 <!-- tabs:start -->
 # **Normal Python**
@@ -41,7 +41,7 @@ pip install -e .
 If you want to use the power distribution network (PDN) simulation, please install `cvxpy` and `cylp` in addition:
 
 ```bash
-pip install cvxpy cylp<0.94.0
+python -m pip install cvxpy ecos "cylp<0.94.0"
 ```
 # **Free-threading Python**
 
@@ -85,3 +85,5 @@ To directly start simulation in the command line:
 ```
 v2sim -d <case folder>
 ```
+
+> Select a solver compatible with the estimator. DistFlow needs a conic solver such as ECOS; CBC (CyLP) is for suitable linear/mixed-integer models, not a general replacement for DistFlow. Install compatible solvers in the free-threaded environment as well. Check with `python -c "import cvxpy as cp; print(cp.installed_solvers())"`.

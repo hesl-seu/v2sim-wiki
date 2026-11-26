@@ -1,4 +1,4 @@
-<p style="text-align:center"><a href="/">English<a> | <a href="/#/zh_hans/">中文(简体)</a></p>
+<p style="text-align:center"><a href="/">English</a> | <a href="/#/zh_hans/">中文(简体)</a></p>
 
 + **Quick Start**
     + [Home](/)
@@ -10,7 +10,7 @@
         + [Generate Vehicles](usage/2_4_genveh)
     + [Simulate](usage/3_sim)
     + [Analyze Results](usage/4_results)
-+ **Advaned Usage**
++ **Advanced Usage**
     + [Advanced Options](advanced/main_options)
     + [Parallelism](advanced/parallel)
 + **Theory**

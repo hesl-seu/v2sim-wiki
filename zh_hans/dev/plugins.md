@@ -6,7 +6,7 @@
 
 自行操作的方式为：将插件 Python 文件放置在 `~/.v2sim/plugins`。对于 Windows 用户，如果系统安装在 C 盘，`~` 通常等于 `C:\Users\<你的用户名>`。如果你希望随时修改插件，也可以在上述目录中创建一个 `.link` 文件，并在文件中写入实际插件 Python 文件的路径。文件名必须与插件名称相同。例如，如果你的插件名为 `demo`，则文件名必须为 `demo.py`。**请注意，你的插件名称不得与任何已安装的其他包同名，否则将无法正确导入。**
 
-插件必须继承 `v2sim/plugins/base.py` 中定义的 `PluginBase` 类。方法 `Init` 和 `Work` 是必需的。前者用于初始化插件，后者用于运行插件。还必须包含属性 `Description`。以下是一个插件类的示例：
+插件必须继承 `v2sim/plugins/base.py` 中定义的 `PluginBase` 类。需实现 `Init`、`Description`、`ElemShouldHave` 以及状态保存和加载接口。执行回调可自行命名，`Work` 只是示例名称。以下是一个插件类的示例：
 
 ## 导入必要的包
 
@@ -19,32 +19,39 @@ from typing import Iterable, Any, Tuple, List, Dict
 from feasytools import LangLib # 用于多语言
 from v2sim import TrafficInst
 from v2sim.plugins import *
-from v2sim.statistics import *
+from v2sim.stats import *
 ```
 
 ## 创建插件
 
-要创建插件，你必须继承抽象类 `PluginBase`。对类名没有特殊要求。必须包含三个基本组件：属性 `Description`、方法 `Init` 和方法 `Work`。我们先展示代码，之后解释每个函数的用法。
+要创建插件，你必须继承抽象类 `PluginBase`。对类名没有特殊要求。必须提供初始化、描述、配置和状态接口；在 `Init` 中注册需要的回调。我们先展示代码，之后解释每个函数的用法。
 
 ```py
 class DemoExternalPlugin(PluginBase):
     @property
     def Description(self) -> str:
-        return "该插件的描述"
-    
-    def Init(self, elem:ET.Element, inst:TrafficInst, work_dir:Path, res_dir:Path, plg_deps:'List[PluginBase]') -> object:
-        self.SetPreStep(self.Work)
-        return None
+        return "Counts execution epochs"
 
-    def Work(self, _t:int, /, sta:PluginStatus) -> Tuple[bool, None]:
-        '''插件在时间 _t 的执行函数'''
-        raise NotImplementedError
-    
+    def Init(self, elem: ET.Element, inst: TrafficInst, work_dir: Path,
+             res_dir: Path, plg_deps: List[PluginBase]) -> int:
+        self.count = 0
+        self.SetPostStep(self.Work)
+        return 0
+
+    def Work(self, _t: int, /, sta: PluginStatus) -> Tuple[bool, int]:
+        if sta == PluginStatus.EXECUTE:
+            self.count += 1
+        return True, self.count
+
+    def _save_state(self) -> object:
+        return self.count
+
+    def _load_state(self, state: object) -> None:
+        self.count = int(state)
+
     @staticmethod
     def ElemShouldHave():
-        return ConfigDict([
-            ConfigItem("demoitem", EditMode.ENTRY, "这是一个可编辑的演示项。", "默认值"),
-        ])
+        return ConfigDict()
 ```
 
 + `Description` 是一个属性，应返回插件的描述。模拟启动时，该描述会显示在命令提示符中，用于简要介绍插件，因此不应过长。
@@ -52,11 +59,12 @@ class DemoExternalPlugin(PluginBase):
     + `elem`：插件描述符的 XML 元素。你可能会在案例中找到一些 `.plg.xml` 文件，它们定义了该案例中使用的插件。
     + `inst`：交通实例。
     + `work_dir`：工作目录。
-    + `plg_deps`：该插件的依赖项。
+    + `res_dir`：结果输出目录。
+    + `plg_deps`：已实例化的依赖插件列表。
 + 在 `Init` 函数中，你应该设置插件在不同阶段执行的操作：
     + `self.SetPreSimulation(...)`：在模拟开始且所有其他参数加载完成后执行的操作。需要一个 `PINoRet`。
     + `self.SetPreStep(...)`：在每个交通模拟步骤执行之前执行的操作。需要一个 `PIExec`。
-    + `self.SetPreStep(...)`：在每个交通模拟步骤执行之后执行的操作。需要一个 `PIExec`。
+    + `self.SetPostStep(...)`：在每个交通模拟步骤执行之后执行的操作。需要一个 `PIExec`。
     + `self.SetPostSimulation(...)`：在模拟结束后执行的操作。需要一个 `PINoRet`。
     + 函数签名 `PIExec`：`def func(time:int, /, status:PluginStatus) -> Tuple[bool, PIResult]`，其中 `bool` 表示该步骤插件是否成功执行，`PIResult` 是返回值类型。
     + 函数签名 `PINoRet`：`def func() -> None`
@@ -65,39 +73,35 @@ class DemoExternalPlugin(PluginBase):
 
 + `ElemShouldHave` 定义了插件在插件编辑器 GUI 中的外观。它告诉 GUI 应使用哪些控件来编辑属性以及默认值是什么。`EditMode` 可参考 V2Sim 源代码。
 
+> `PluginStatus.EXECUTE` 表示到达执行周期；`HOLD` 表示保持；`OFFLINE` 表示不在线。只在 `EXECUTE` 时更新计数。`_save_state` / `_load_state` 用于状态恢复；无状态插件可分别返回 `None` 和执行空操作。`Init` 返回初始缓存结果。
+
 ## 创建统计项
 
-要创建统计项，你必须继承抽象类 `StaBase`。对类名没有特殊要求。必须包含三个基本组件：属性 `Description`、方法 `__init__`、方法 `GetLocalizedName`、方法 `GetPluginDependency` 和方法 `GetData`。你可以参考我们内部的统计项示例，位于 `v2sim.statistics`。
+要创建统计项，你必须继承抽象类 `StaBase`。对类名没有特殊要求。必须提供 `__init__(path, tinst, plugins)`、`GetLocalizedName()` 和 `GetData()`；可通过 `GetPluginDependency()` 声明依赖（默认无依赖）。`Description` 不是必需接口。你可以参考我们内部的统计项示例，位于 `v2sim.stats`。
 
 ```py
 class DemoStatisticItem(StaBase):
-    @property
-    def Description(self)->str:
-        return _L["DESCRIPTION"]
-    
-    def __init__(self, name:str, path:str, items:List[str], tinst:TrafficInst, 
-            plugins:Dict[str,PluginBase], precision:Dict[str, int]={}, compress:bool=True):
-        super().__init__(name, path, items, tinst, plugins, precision, compress)
-        raise NotImplementedError
+    def __init__(self, path: str, tinst: TrafficInst,
+                 plugins: Dict[str, PluginBase]):
+        super().__init__("demo", path, ["count"], tinst, plugins,
+                         compress=False)
 
     @staticmethod
     def GetLocalizedName() -> str:
-        '''获取本地化名称'''
-        return _L["STA_NAME"]
-    
+        return "Demo counter"
+
     @staticmethod
     def GetPluginDependency() -> List[str]:
-        '''获取插件依赖'''
-        return ["demo"] # 示例：该统计项依赖于 "demo" 插件
-    
-    def GetData(self, inst:TrafficInst, plugins:Dict[str,PluginBase]) -> Iterable[Any]: 
-        '''获取数据'''
-        raise NotImplementedError
+        return ["demo"]
+
+    def GetData(self, inst: TrafficInst,
+                plugins: Dict[str, PluginBase]) -> Iterable[Any]:
+        return [plugins["demo"].count]
 ```
 
 ## 导出插件和统计项
 
-为了使插件和统计项能够被 V2Sim/V2Sim-UX 识别，你需要设置导出变量：
+为了使插件和统计项能够被 V2Sim 识别，你需要设置导出变量：
 
 + 对于插件，使用 `plugin_exports = (插件名称, 插件类, 插件依赖列表)`，如果没有依赖，则使用空列表。如果不导出插件，请忽略 `plugin_exports`。
 + 对于统计项，使用 `sta_exports = (统计项名称, 统计项类)`。如果不导出统计项，请忽略 `sta_exports`。
@@ -105,7 +109,7 @@ class DemoStatisticItem(StaBase):
 以下是一个合法示例：
 
 ```py
-plugin_exports = ("demo", DemoExternalPlugin, ["pdn"])
+plugin_exports = ("demo", DemoExternalPlugin, [])
 sta_exports = ("demo", DemoStatisticItem)
 ```
 
@@ -114,7 +118,7 @@ sta_exports = ("demo", DemoStatisticItem)
 ```py
 from v2sim import RegPlugin, RegStaItem
 
-@RegPlugin(name="demo", dependencies=["pdn"])
+@RegPlugin(name="demo", dependencies=[])
 class DemoPlugin(PluginBase):
     ...
 
@@ -124,6 +128,18 @@ class DemoStatisticItem(StaBase):
 ```
 
 然后，当你的包被加载时，插件和统计项将自动在**内部**注册。
+
+## 启用与检查
+
+将示例代码及两个导出变量放入 `demo.py`，安装后使用 `v2sim --ls-com` 检查是否注册。在案例的 `.plg.xml` 中配置：
+
+```xml
+<root>
+    <demo interval="60" />
+</root>
+```
+
+运行 `v2sim -d <case> --log fcs,scs,demo`。`demo.csv` 应记录计数。`GetData()` 返回值顺序和数量必须与传给 `StaBase` 的 `items` 一致。PDN/V2G 自 1.6 起是内置核心，不要将 `pdn` 或 `v2g` 声明为旧插件依赖。使用装饰器时应在创建插件池前导入包，不要对同一名称同时使用两种注册机制。
 
 ## 国际化（i18n）
 
@@ -152,8 +168,8 @@ from feasytools import LangLib
 _L = LangLib.LoadFor(__file__)
 
 # 访问项
-print(_L("DESCRIPTION"))
-print(_L("STA_DEMO"))
+print(_L["DESCRIPTION"])
+print(_L["STA_NAME"])
 ```
 # **多文件**
 
@@ -181,7 +197,19 @@ from feasytools import LangLib
 _L = LangLib.Load(__file__)
 
 # 访问项
-print(_L("DESCRIPTION"))
-print(_L("STA_DEMO"))
+print(_L["DESCRIPTION"])
+print(_L["STA_NAME"])
 ```
 <!-- tabs:end -->
+
+## 内置过流保护插件
+
+`ocur` 是辅助插件，需要内置 PDN、DistFlow 估计器，且不能启用 `smartcharge`。示例：
+
+```xml
+<root>
+    <ocur interval="60" />
+</root>
+```
+
+插件在 PDN 求解后按其在线时间及执行周期检查越限集合；一次动作会切除集合内所有线路，随后重新求解，并关闭失电孤岛的充电站。通过 `current_protect.log` 核对实际跳闸时间。保护周期不是 PDN 潮流更新周期，也不等于实际继电保护动作延时。若两条线路同批切除，不能仅凭负荷下降认定为车辆转移引发的级联故障。

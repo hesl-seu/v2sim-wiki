@@ -127,3 +127,22 @@
 
 ### 最大工作线程数
 如果最大工作线程数大于1，则在存在多个孤岛时将启用并行计算。然而，若求解器已具备并行能力，这可能导致CPU竞争并降低速度。
+
+## 工程配置文件
+
+推荐文件名 `preferences.v2simcfg`，JSON 格式。公开版本命令行按此名称读取；仅有单数 `preference.v2simcfg` 的旧项目应改名，或使用已修复兼容读取的版本。不要在项目中保留两份不同内容的配置。
+
+```json
+{
+  "start_time": 0,
+  "end_time": 86400,
+  "traffic_step": 10,
+  "charging_mode": "unordered",
+  "pdn_interval": 300,
+  "pdn_estimator": "DistFlow",
+  "pdn_calculator": "None",
+  "pdn_solver": "ECOS"
+}
+```
+
+`charging_mode` 支持 `unordered`、`smartcharge`、`v2g`、`v2g_manual`。后两者需设置非空 `v2g_online`，例如 `[[28800,36000]]`，每段起始时间小于结束时间。
